@@ -123,7 +123,7 @@ roslaunch handsfree_hw keyboard_teleop.launch
 ```
 rostopic echo /mobile_base/mobile_base_controller/cmd_vel
 ```
-如果出现cmd的信息就说明,测试成功~
+运行上面的命令,如果出现cmd的信息就说明,测试成功~
 
 
 
