@@ -6,12 +6,12 @@
 **设置环境变量**
 **TEST**
 说明:购买时若购买了配置环境的服务请直接进入TEST环节
-##1,刷机
-君子性非异也 善假于物也.这种事情当然是看官网或者博客.教程忒多,就不再重复了.   
+## 1,刷机
+君子性非异也 善假于物也.这种事情当然是看官网或者博客.教程忒多,就不再重复了.      
 刷机时要注意,要按照说明书使tk1处于Force USB Recovery Mode才能顺利刷入   
 如果英文比较好的话,可以参考[官方版](https://developer.nvidia.com/linux-tegra-r215)   
 如果不想看英文也可以看[中文版](http://www.ncnynl.com/archives/201704/1493.html)   
-##2,配置无线网卡
+## 2,配置无线网卡
 因为arm架构的menhust不好找,所以我们提供了两种配置方式:
 ###2.1有线网络可用
 请将开发板连上网,然后执行以下操作:
@@ -23,7 +23,7 @@ cd installGrinch
  sudo reboot
 ```
 重启之后应该就可以了.
-###2.2有线网络不可用
+### 2.2有线网络不可用
 请准备一台linux系统的电脑,在该电脑上输入以下指令下载驱动:
 ```
 wget http://www.jarzebski.pl/files/jetsontk1/grinch-21.3.4/zImage
@@ -32,7 +32,7 @@ wget http://www.jarzebski.pl/files/jetsontk1/grinch-21.3.4/jetson-tk1-grinch-21.
 sudo apt-get install git
 git clone https://github.com/jetsonhacks/installGrinch.git
 ```
-然后将zImage,jetson-tk1-grinch-21.3.4-modules.tar.bz2,jetson-tk1-grinch-21.3.4-firmware.tar.bz2拷贝到installGrinch文件夹,然后将这个文件夹拷贝到TK1开发板.
+然后将zImage,jetson-tk1-grinch-21.3.4-modules.tar.bz2,jetson-tk1-grinch-21.3.4-firmware.tar.bz2拷贝到installGrinch文件夹,然后将这个文件夹拷贝到TK1开发板.   
 在文件夹位置打开终端,执行以下命令:
 ```
 cd installGrinch
@@ -40,10 +40,10 @@ cd installGrinch
 sudo reboot
 ```
 重启之后应该就可以了.
-##3,Install Everything
+## 3,Install Everything
 连上网,要开始了开车了
-###3.1更换源文件
-由于自带的是国外的源,安装起来会很慢,所以先换源文件.
+### 3.1更换源文件
+由于自带的是国外的源,安装起来会很慢,所以先换源文件.   
 先在新建一个名为source.list文件,打开将以下内容写入,保存.
 ```
 deb http://mirrors.ustc.edu.cn/ubuntu-ports/ trusty main restricted universe multiverse
@@ -60,7 +60,7 @@ sudo cp source.list /etc/apt/sources.list
 sudo apt-get update
 sudo apt-get install git g++
 ```
-###3.2Install
+### 3.2Install
 执行以下命令装装装:
 postFlash
 ```
@@ -93,8 +93,8 @@ sudo mkdir /var/lib/dpkg/info
 sh ~/ros_handsfree/src/Documentation/environment_config.sh
 ```
 至此,ros和handsfree的基本已经安装结束啦~
-##4,设置环境变量
-主要是更改config.txt的路径和设置环境变量,打开一个新的终端执行下面的:
+## 4,设置环境变量
+主要是更改config.txt的路径和设置环境变量,打开一个新的终端执行下面的命令:
 ```
 cd ros_handsfree/src/handsfree_hw/src
 find -name 'main.cpp' | xargs perl -pi -e 's|/home/kedou/ros_workspace/mobile_robot_ws/src/handsfree/|/home/ubuntu/ros_handsfree/src/|g'
@@ -104,21 +104,21 @@ echo "source ~/ros_handsfree/devel/setup.sh" >> ~/.bashrc
 echo "export ROS_MASTER_URI=http://tegra-ubuntu:11311" >> ~/.bashrc
 echo "export ROS_IP=`hostname -I`" >> ~/.bashrc
 ```
-##5,TEST
+## 5,TEST
 上面的环境变量设置的是TK1为master,TK1部分已经完全搞定了,请确认TK1与PC在同一局域网,现在开始试飞~
-##5.1设置PC端环境变量:
-在TK1运行ifconfig查看IP,假设IP=88.88.88.88
+## 5.1设置PC端环境变量:
+在TK1运行ifconfig查看IP,假设IP=88.88.88.88   
 确认PC已经安装indigo,然后请在.bashrc中添加/修改以下部分:
 ```
 export ROS_IP=`hostname -I`
 export ROS_MASTER_URI=http://88.88.88.88:11311
 ```
-##5.2测试
+## 5.2测试
 在TK1运行:
 ```
 roslaunch handsfree_hw keyboard_teleop.launch
 ```
-这是一个键盘遥控器,会在终端显示如何使用(比如i是往前走),它的topic会发在/mobile_base/mobile_base_controller/cmd_vel
+这是一个键盘遥控器,会在终端显示如何使用(比如i是往前走),它的topic会发在/mobile_base/mobile_base_controller/cmd_vel   
 在PC端运行"rostopic list"会看见上面的topic
 ```
 rostopic echo /mobile_base/mobile_base_controller/cmd_vel
