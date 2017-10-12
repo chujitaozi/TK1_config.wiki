@@ -13,7 +13,7 @@
 如果不想看英文也可以看[中文版](http://www.ncnynl.com/archives/201704/1493.html)   
 ## 2,配置无线网卡
 因为arm架构的menhust不好找,所以我们提供了两种配置方式:
-###2.1有线网络可用
+### 2.1有线网络可用
 请将开发板连上网,然后执行以下操作:
 ```
 sudo apt-get install git
@@ -106,14 +106,14 @@ echo "export ROS_IP=`hostname -I`" >> ~/.bashrc
 ```
 ## 5,TEST
 上面的环境变量设置的是TK1为master,TK1部分已经完全搞定了,请确认TK1与PC在同一局域网,现在开始试飞~
-## 5.1设置PC端环境变量:
+### 5.1设置PC端环境变量:
 在TK1运行ifconfig查看IP,假设IP=88.88.88.88   
 确认PC已经安装indigo,然后请在.bashrc中添加/修改以下部分:
 ```
 export ROS_IP=`hostname -I`
 export ROS_MASTER_URI=http://88.88.88.88:11311
 ```
-## 5.2测试
+### 5.2测试
 在TK1运行:
 ```
 roslaunch handsfree_hw keyboard_teleop.launch
