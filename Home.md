@@ -55,6 +55,7 @@ deb-src http://mirrors.ustc.edu.cn/ubuntu-ports/ trusty-security main restricted
 ```
 然后在当前文件夹打开终端,执行以下操作(顺便把gitg++安了):
 ```
+sudo apt-mark hold xserver-xorg-core
 sudo cp /etc/apt/sources.list /etc/apt/sources.list.cp
 sudo cp source.list /etc/apt/sources.list
 sudo apt-get update
